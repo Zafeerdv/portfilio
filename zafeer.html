@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zafeer's Portfolio</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e0e7ff, #f3e8ff);
+            color: #1f2937;
+            overflow-x: hidden;
+        }
+        .header {
+            background: linear-gradient(45deg, #1e40af, #7c3aed);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.8s;
+        }
+        .header:hover::before {
+            left: 100%;
+        }
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #fff;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .profile-img:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+        }
+        .navbar {
+            background: #1e3a8a;
+            padding: 1rem;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+        }
+        .navbar-brand, .navbar-nav .nav-link {
+            color: white !important;
+            font-weight: 600;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .navbar-nav .nav-link:hover {
+            color: #a5b4fc !important;
+            transform: translateY(-2px);
+        }
+        .section {
+            padding: 4rem 1rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            min-height: 400px; /* Ensure section is visible */
+        }
+        .skill-item {
+            background: #ffffff;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: visible;
+            z-index: 1; /* Prevent overlap issues */
+        }
+        .skill-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+        .skill-item i {
+            font-size: 2.5rem;
+            color: #3b82f6;
+            margin-bottom: 1rem;
+            transition: color 0.3s ease;
+        }
+        .skill-item:hover i {
+            color: #7c3aed;
+        }
+        .skill-item .progress {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 5px;
+        }
+        .skill-item .progress-bar {
+            background: linear-gradient(45deg, #3b82f6, #7c3aed);
+        }
+        .project {
+            background: #ffffff;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .project:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+        .project h3 {
+            color: #1e40af;
+        }
+        .contact-form {
+            max-width: 700px;
+            margin: 2rem auto;
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+        .contact-form .form-control {
+            border-radius: 8px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .contact-form .form-control:focus {
+            border-color: #7c3aed;
+            box-shadow: 0 0 8px rgba(124, 58, 237, 0.5);
+        }
+        .contact-form button {
+            background: linear-gradient(45deg, #3b82f6, #7c3aed);
+            border: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .contact-form button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+        footer {
+            background: linear-gradient(45deg, #1e40af, #7c3aed);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            box-shadow: 0 -3px 6px rgba(0, 0, 0, 0.15);
+        }
+        .animate__fadeInUp {
+            animation: fadeInUp 1s ease-in-out;
+            opacity: 1 !important; /* Ensure visibility even if animation fails */
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @media (max-width: 768px) {
+            .skills-grid {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            }
+            .profile-img {
+                width: 150px;
+                height: 150px;
+            }
+            .header {
+                padding: 2rem 1rem;
+            }
+        }
+        @media (max-width: 576px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            .navbar-nav {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <img src="images/profile.jpg" alt="Zafeer's Profile Photo" class="profile-img">
+        <h1 class="display-4 fw-bold">Zafeer - Full Stack Developer</h1>
+        <p class="lead">Building Innovative & User-Friendly Web Solutions</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Zafeer</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <h2 class="text-center mb-4 display-5 fw-bold">About Me</h2>
+        <div class="animate__fadeInUp">
+            <p class="text-center lead">Hi, I'm Zafeer, a passionate Full Stack Developer specializing in creating responsive, user-friendly websites. With expertise in HTML, CSS, JavaScript, Python, Django, and PostgreSQL, I transform ideas into seamless digital experiences using clean and efficient code.</p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section bg-light">
+        <h2 class="text-center mb-4 display-5 fw-bold">My Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-item animate__fadeInUp">
+                <i class="fab fa-html5"></i>
+                <p>HTML5</p>
+                <div class="progress">
+                    <div class="progress-bar" style="width: 90%"></div>
+                </div>
+            </div>
+            <div class="skill-item animate__fadeInUp" style="animation-delay: 0.1s;">
+                <i class="fab fa-css3-alt"></i>
+                <p>CSS3</p>
+                <div class="progress">
+                    <div class="progress-bar" style="width: 85%"></div>
+                </div>
+            </div>
+            <div class="skill-item animate__fadeInUp" style="animation-delay: 0.2s;">
+                <i class="fab fa-js"></i>
+                <p>JavaScript</p>
+                <div class="progress">
+                    <div class="progress-bar" style="width: 80%"></div>
+                </div>
+            </div>
+            <div class="skill-item animate__fadeInUp" style="animation-delay: 0.3s;">
+                <i class="fab fa-bootstrap"></i>
+                <p>Bootstrap</p>
+                <div class="progress">
+                    <div class="progress-bar" style="width: 85%"></div>
+                </div>
+            </div>
+            <div class="skill-item animate__fadeInUp" style="animation-delay: 0.4s;">
+                <i class="fas fa-mobile-alt"></i>
+                <p>Responsive Design</p>
+                <div class="progress">
+                    <div class="progress-bar" style="width: 90%"></div>
+                </div>
+            </div>
+            <div class="skill-item animate__fadeInUp" style="animation-delay: 0.5s;">
+                <i class="fab fa-github"></i>
+                <p>GitHub</p>
+                <div class="progress">
+                    <div class="progress-bar" style="width: 75%"></div>
+                </div>
+            </div>
+            <div class="skill-item animate__fadeInUp" style="animation-delay: 0.6s;">
+                <i class="fab fa-python"></i>
+                <p>Python</p>
+                <div class="progress">
+                    <div class="progress-bar" style="width: 80%"></div>
+                </div>
+            </div>
+            <div class="skill-item animate__fadeInUp" style="animation-delay: 0.7s;">
+                <i class="fas fa-server"></i>
+                <p>Django</p>
+                <div class="progress">
+                    <div class="progress-bar" style="width: 75%"></div>
+                </div>
+            </div>
+            <div class="skill-item animate__fadeInUp" style="animation-delay: 0.8s;">
+                <i class="fas fa-database"></i>
+                <p>PostgreSQL</p>
+                <div class="progress">
+                    <div class="progress-bar" style="width: 70%"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <h2 class="text-center mb-4 display-5 fw-bold">My Projects</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="project animate__fadeInUp">
+                    <h3>Portfolio Website</h3>
+                    <p>A personal portfolio showcasing my skills and projects, built with HTML, CSS, JavaScript, Bootstrap, and planned integration with Python, Django, and PostgreSQL.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="project animate__fadeInUp" style="animation-delay: 0.1s;">
+                    <h3>E-commerce Site</h3>
+                    <p>A responsive e-commerce website with product listings and cart functionality for seamless user experience.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="project animate__fadeInUp" style="animation-delay: 0.2s;">
+                    <h3>Institute Website</h3>
+                    <p>An institute website showcasing educational services, built with HTML, CSS, JavaScript, and Bootstrap.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section bg-light">
+        <h2 class="text-center mb-4 display-5 fw-bold">Contact Me</h2>
+        <p class="text-center mb-4 lead">Phone: <a href="tel:+923485202559" class="text-decoration-none text-primary">03485202559</a></p>
+        <div class="contact-form animate__fadeInUp">
+            <div class="mb-3">
+                <label for="name" class="form-label">Your Name</label>
+                <input type="text" class="form-control" id="name" placeholder="Enter your name" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Your Email</label>
+                <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+            </div>
+            <div class="mb-3">
+                <label for="message" class="form-label">Your Message</label>
+                <textarea class="form-control" id="message" rows="5" placeholder="Enter your message" required></textarea>
+            </div>
+            <button class="btn btn-primary w-100" onclick="sendMessage()">Send Message</button>
+            <p id="formMessage" class="text-center mt-3"></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Zafeer. All rights reserved.</p>
+    </footer>
+
+    <!-- Bootstrap JS and Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+    <script>
+        // Debug: Log when skills section is loaded
+        console.log('Skills section loaded with Python, Django, PostgreSQL');
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Scroll-triggered animations
+        const elements = document.querySelectorAll('.animate__fadeInUp');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate__fadeInUp');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        elements.forEach(element => observer.observe(element));
+
+        // Contact form submission to WhatsApp
+        function sendMessage() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            const formMessage = document.getElementById('formMessage');
+
+            if (name && email && message) {
+                // Construct the WhatsApp message
+                const whatsappMessage = `Name: ${name}%0AEmail: ${email}%0AMessage: ${message}`;
+                // WhatsApp Click-to-Chat URL with your number
+                const whatsappUrl = `https://wa.me/923485202559?text=${encodeURIComponent(whatsappMessage)}`;
+                
+                // Redirect to WhatsApp
+                window.open(whatsappUrl, '_blank');
+
+                // Show success message and clear form
+                formMessage.innerHTML = '<span class="text-success fw-bold">Redirecting to WhatsApp...</span>';
+                document.getElementById('name').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('message').value = '';
+                setTimeout(() => formMessage.innerHTML = '', 3000);
+            } else {
+                formMessage.innerHTML = '<span class="text-danger fw-bold">Please fill out all fields.</span>';
+                setTimeout(() => formMessage.innerHTML = '', 3000);
+            }
+        }
+    </script>
+</body>
+</html>
